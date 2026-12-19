@@ -515,7 +515,7 @@
       };
 
       const tickDrift = (now) => {
-        if (prefersReducedMotion() || loopWidth <= 0) {
+        if (loopWidth <= 0) {
           stopDrift();
           return;
         }
@@ -534,18 +534,16 @@
           virtualScroll -= loopWidth;
         }
 
-        rail.scrollLeft = virtualScroll;
+        const shift = `translate3d(${-virtualScroll}px, 0, 0)`;
+        for (const child of rail.children) {
+          child.style.transform = shift;
+        }
         writeProgress(virtualScroll);
 
         driftRaf = window.requestAnimationFrame(tickDrift);
       };
 
       const syncDrift = () => {
-        if (prefersReducedMotion()) {
-          stopDrift();
-          setManualLock(false);
-          return;
-        }
 
         if (!firstClone && originalUnits.length >= 2) {
           appendCloneSet();
@@ -555,7 +553,6 @@
 
         if (loopWidth > 0 && !driftRaf) {
           virtualScroll = wrapPosition(virtualScroll);
-          rail.scrollLeft = virtualScroll;
           lastFrameTime = 0;
           driftRaf = window.requestAnimationFrame(tickDrift);
         }
