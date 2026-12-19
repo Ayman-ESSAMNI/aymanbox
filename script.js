@@ -151,22 +151,6 @@
       progressBar.style.setProperty('--progress', clamp(ratio, 0, 1).toFixed(4));
     };
 
-    if (prefersReducedMotion()) {
-      if (posterSrc) {
-        const posterImg = document.createElement('img');
-        posterImg.src = posterSrc;
-        posterImg.alt = '';
-        posterImg.className = 'hero-media hero-video';
-        posterImg.decoding = 'async';
-        if (veil) {
-          wrap.insertBefore(posterImg, veil);
-        } else {
-          wrap.appendChild(posterImg);
-        }
-      }
-      setProgress(0);
-      return;
-    }
 
     let inView = true;
     let mode = 'none';
@@ -416,6 +400,7 @@
 
       let driftRaf = 0;
       let lastFrameTime = 0;
+      let railStarted = false;
       let virtualScroll = rail.scrollLeft;
 
       const appendCloneSet = () => {
@@ -551,7 +536,7 @@
         measureLoop();
         setManualLock(true);
 
-        if (loopWidth > 0 && !driftRaf) {
+        if (loopWidth > 0 && !driftRaf && railStarted) {
           virtualScroll = wrapPosition(virtualScroll);
           lastFrameTime = 0;
           driftRaf = window.requestAnimationFrame(tickDrift);
@@ -621,8 +606,26 @@
         reducedMotionQuery.addEventListener('change', syncDrift);
       }
 
+      if (typeof window.IntersectionObserver === 'function') {
+        const railObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting && !railStarted) {
+                railStarted = true;
+                syncDrift();
+                railObserver.disconnect();
+              }
+            }
+          },
+          { threshold: 0.08 }
+        );
+        railObserver.observe(rail);
+      } else {
+        railStarted = true;
+      }
+
       syncDrift();
-      writeProgress(prefersReducedMotion() ? rail.scrollLeft : virtualScroll);
+      writeProgress(virtualScroll);
     }
   }
 
@@ -636,7 +639,7 @@
       return;
     }
 
-    const reduced = prefersReducedMotion();
+    const reduced = false;
     const inViewMap = new WeakMap();
     const programmaticPause = new WeakSet();
     const manualPause = new WeakSet();
