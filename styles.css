@@ -1986,3 +1986,6 @@ body.is-dialog-open {
 /* Fiche offre : grandit depuis le bouton touché */
 .offer-dialog.is-opening{animation:dialog-grow .42s cubic-bezier(.22,1.2,.36,1)}
 @keyframes dialog-grow{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Fluidite carrousels : un seul element transforme par rail */
+.rail-track{display:flex;align-items:flex-start;gap:var(--gap);will-change:transform;transform:translate3d(0,0,0)}

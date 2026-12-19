@@ -276,9 +276,8 @@
           const playPromise = videoEl.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {
-              if (inView && !document.hidden) {
-                startSlideshowFallback();
-              }
+              // Lecture refusee (economie d'energie...) : on reessaiera au premier geste,
+              // le fallback slideshow ne prend le relais que si rien ne demarre.
             });
           }
           if (!rafId) {
@@ -343,6 +342,23 @@
       videoEl = video;
       mode = 'video';
       syncPlayback();
+
+      const tryPlay = () => {
+        if (video.paused) {
+          const attempt = video.play();
+          if (attempt && typeof attempt.catch === 'function') {
+            attempt.catch(() => {});
+          }
+        }
+      };
+      tryPlay();
+      window.addEventListener('touchstart', tryPlay, { passive: true });
+      window.addEventListener('scroll', tryPlay, { passive: true });
+      window.setTimeout(() => {
+        if (mode === 'video' && video.paused && video.readyState < 3) {
+          startSlideshowFallback();
+        }
+      }, 2500);
     } else {
       startSlideshowFallback();
     }
@@ -389,7 +405,14 @@
       const progressBar = railKey
         ? document.querySelector(`[data-progress="${railKey}"] [data-progress-bar]`)
         : null;
-      const originalUnits = Array.from(rail.children).filter(
+      const track = document.createElement('div');
+      track.className = 'rail-track';
+      while (rail.firstChild) {
+        track.appendChild(rail.firstChild);
+      }
+      rail.appendChild(track);
+
+      const originalUnits = Array.from(track.children).filter(
         (el) => el.classList && el.classList.contains('media-unit')
       );
 
@@ -423,7 +446,7 @@
           fragment.appendChild(clone);
         }
 
-        rail.appendChild(fragment);
+        track.appendChild(fragment);
         if (!firstClone) {
           firstClone = setFirst;
         }
@@ -442,7 +465,7 @@
 
         while (
           loopWidth > 0 &&
-          (rail.scrollWidth - rail.clientWidth) < loopWidth + 120 &&
+          (track.scrollWidth - rail.clientWidth) < loopWidth + 120 &&
           appendCloneSet()
         ) {
           // Garantit une largeur scrollable supérieure au cycle complet
@@ -465,7 +488,7 @@
           progressBar.style.setProperty('--progress', ratio.toFixed(4));
           return;
         }
-        const maxScroll = rail.scrollWidth - rail.clientWidth;
+        const maxScroll = track.scrollWidth - rail.clientWidth;
         if (maxScroll <= 1) {
           progressBar.style.setProperty('--progress', '1');
           return;
@@ -519,10 +542,7 @@
           virtualScroll -= loopWidth;
         }
 
-        const shift = `translate3d(${-virtualScroll}px, 0, 0)`;
-        for (const child of rail.children) {
-          child.style.transform = shift;
-        }
+        track.style.transform = `translate3d(${-virtualScroll}px, 0, 0)`;
         writeProgress(virtualScroll);
 
         driftRaf = window.requestAnimationFrame(tickDrift);
@@ -708,8 +728,8 @@
           }
         },
         {
-          rootMargin: '80px 80px',
-          threshold: 0.05
+          rootMargin: '0px',
+          threshold: 0.35
         }
       );
 
