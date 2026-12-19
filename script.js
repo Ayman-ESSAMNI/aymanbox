@@ -1199,12 +1199,15 @@
         const originY = triggerRect.top + triggerRect.height / 2 - dialogRect.top;
         dialog.style.transformOrigin = `${originX}px ${originY}px`;
       }
-      dialog.classList.remove('is-opening');
-      void dialog.offsetWidth;
-      dialog.classList.add('is-opening');
-      dialog.addEventListener('animationend', () => {
-        dialog.classList.remove('is-opening');
-      }, { once: true });
+      if (typeof dialog.animate === 'function') {
+        dialog.animate(
+          [
+            { opacity: 0, transform: 'scale(0.82) translateY(28px)' },
+            { opacity: 1, transform: 'scale(1) translateY(0)' }
+          ],
+          { duration: 560, easing: 'cubic-bezier(.22,1.25,.36,1)' }
+        );
+      }
     };
 
     const cleanupAfterClose = () => {
