@@ -958,11 +958,40 @@
 
     let activeKey = null;
 
+    const dock = dockLinks[0].closest('.dock');
+    let indicator = null;
+    if (dock) {
+      indicator = document.createElement('span');
+      indicator.className = 'dock-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      dock.prepend(indicator);
+    }
+
+    const moveIndicator = (linkEl, animate) => {
+      if (!indicator || !dock || !linkEl) {
+        return;
+      }
+      const dockRect = dock.getBoundingClientRect();
+      const rect = linkEl.getBoundingClientRect();
+      if (!animate) {
+        indicator.style.transition = 'none';
+      }
+      indicator.style.width = `${rect.width}px`;
+      indicator.style.transform = `translateX(${rect.left - dockRect.left}px)`;
+      if (!animate) {
+        requestAnimationFrame(() => {
+          indicator.style.transition = '';
+        });
+      }
+    };
+
     const setActive = (key) => {
       if (!key || !linkMap.has(key) || key === activeKey) {
         return;
       }
       activeKey = key;
+
+      moveIndicator(linkMap.get(key), true);
 
       for (const [linkKey, linkEl] of linkMap.entries()) {
         const isCurrent = linkKey === key;
@@ -1055,6 +1084,10 @@
     );
 
     resolveFromScroll();
+    moveIndicator(linkMap.get(activeKey || 'accueil'), false);
+    window.addEventListener('resize', () => {
+      moveIndicator(linkMap.get(activeKey || 'accueil'), false);
+    }, { passive: true });
   }
 
   /* ==========================================================================
@@ -1135,6 +1168,20 @@
       }
 
       dialog.scrollTop = 0;
+
+      if (lastTrigger) {
+        const triggerRect = lastTrigger.getBoundingClientRect();
+        const dialogRect = dialog.getBoundingClientRect();
+        const originX = triggerRect.left + triggerRect.width / 2 - dialogRect.left;
+        const originY = triggerRect.top + triggerRect.height / 2 - dialogRect.top;
+        dialog.style.transformOrigin = `${originX}px ${originY}px`;
+      }
+      dialog.classList.remove('is-opening');
+      void dialog.offsetWidth;
+      dialog.classList.add('is-opening');
+      dialog.addEventListener('animationend', () => {
+        dialog.classList.remove('is-opening');
+      }, { once: true });
     };
 
     const cleanupAfterClose = () => {

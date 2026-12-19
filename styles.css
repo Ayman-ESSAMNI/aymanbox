@@ -1977,3 +1977,12 @@ body.is-dialog-open {
 .fidelity-grid .media-frame{aspect-ratio:16/9}
 .fidelity-caption{font-size:16px;line-height:1.45;color:var(--muted)}
 @media (max-width:760px){.bleed-rail--mixed .media-unit--mixed{flex:0 0 82vw}.fidelity-grid{grid-template-columns:1fr}}
+
+/* Onglet glissant du dock : indicateur qui glisse et s'étire entre onglets */
+.dock-indicator{position:absolute;top:6px;left:0;height:calc(100% - 12px);border-radius:var(--radius-dock-item);background-color:var(--surface-dock-active);transition:transform .48s cubic-bezier(.22,1.36,.36,1),width .48s cubic-bezier(.22,1.36,.36,1);pointer-events:none;z-index:0}
+.dock-item{position:relative;z-index:1}
+.dock-item.is-active{background-color:transparent}
+
+/* Fiche offre : grandit depuis le bouton touché */
+.offer-dialog.is-opening{animation:dialog-grow .42s cubic-bezier(.22,1.2,.36,1)}
+@keyframes dialog-grow{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
