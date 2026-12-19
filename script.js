@@ -1200,12 +1200,20 @@
         dialog.style.transformOrigin = `${originX}px ${originY}px`;
       }
       if (typeof dialog.animate === 'function') {
+        const dialogRect = dialog.getBoundingClientRect();
+        let scaleX = 0.55;
+        let scaleY = 0.35;
+        if (lastTrigger && dialogRect.width > 0 && dialogRect.height > 0) {
+          const triggerRect = lastTrigger.getBoundingClientRect();
+          scaleX = Math.max(0.18, Math.min(0.7, triggerRect.width / dialogRect.width));
+          scaleY = Math.max(0.08, Math.min(0.45, triggerRect.height / dialogRect.height));
+        }
         dialog.animate(
           [
-            { opacity: 0, transform: 'scale(0.82) translateY(28px)' },
-            { opacity: 1, transform: 'scale(1) translateY(0)' }
+            { opacity: 0.4, transform: `scale(${scaleX}, ${scaleY})`, borderRadius: '28px' },
+            { opacity: 1, transform: 'scale(1, 1)', borderRadius: '18px' }
           ],
-          { duration: 560, easing: 'cubic-bezier(.22,1.25,.36,1)' }
+          { duration: 620, easing: 'cubic-bezier(.22,1.3,.36,1)' }
         );
       }
     };
@@ -1378,6 +1386,48 @@
   initHeroMedia();
   initRails();
   initAutoVideos();
+
+  // Préchauffage : décode chaque vidéo de carrousel une fois, en arrière-plan,
+  // pour qu'elle soit fluide dès sa première apparition (pas seulement au 2e passage).
+  (function warmUpRailVideos() {
+    const videos = Array.from(document.querySelectorAll('[data-auto-video]'));
+    if (!videos.length) {
+      return;
+    }
+    let index = 0;
+    const next = () => {
+      if (index >= videos.length) {
+        return;
+      }
+      const video = videos[index];
+      index += 1;
+      if (video.dataset.railClone === 'true' || video.closest('[data-rail-clone="true"]')) {
+        next();
+        return;
+      }
+      video.preload = 'auto';
+      const done = () => window.setTimeout(next, 60);
+      const attempt = video.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(() => {
+          window.setTimeout(() => {
+            if (!video.closest('.bleed-rail') || video.getBoundingClientRect().bottom < 0 || video.getBoundingClientRect().top > window.innerHeight) {
+              video.pause();
+              try { video.currentTime = 0; } catch { /* ignore */ }
+            }
+            done();
+          }, 120);
+        }).catch(done);
+      } else {
+        done();
+      }
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(next, { timeout: 1500 });
+    } else {
+      window.setTimeout(next, 600);
+    }
+  })();
   initWordReveal();
   initBlockReveals();
   initMediaParallax();
