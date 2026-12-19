@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AYMANBOX — Vous aussi, vous méritez d'être vu</title>
+  <meta name="description" content="AymanBox : sites vitrines dès 400 €, fidélité clients dès 39 €/mois et applications sur mesure sur devis. Pour restaurants, commerces et indépendants.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="AYMANBOX">
+  <meta property="og:title" content="AYMANBOX — Vous aussi, vous méritez d'être vu">
+  <meta property="og:description" content="Sites vitrines dès 400 €, fidélité clients dès 39 €/mois et applications sur mesure sur devis.">
+  <meta property="og:image" content="assets/hero.webp">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AYMANBOX — Vous aussi, vous méritez d'être vu">
+  <meta name="twitter:description" content="Sites vitrines, fidélité clients et applications sur mesure.">
+  <meta name="twitter:image" content="assets/hero.webp">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%230A0A0A'/%3E%3Cpath%20d='M20%204H4V28H28V12'%20fill='none'%20stroke='%23F5F4F1'%20stroke-width='2.75'%20stroke-linecap='square'%20stroke-linejoin='miter'/%3E%3Cpath%20d='M10.5%2023L16%209.5L21.5%2023M12.5%2018.5H19.5'%20fill='none'%20stroke='%23F5F4F1'%20stroke-width='2.75'%20stroke-linecap='square'%20stroke-linejoin='miter'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AYMANBOX",
+    "telephone": "+33767255133",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+33767255133",
+      "contactType": "customer service",
+      "availableLanguage": "French",
+      "url": "https://wa.me/33767255133"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Offres AYMANBOX",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Site vitrine",
+          "price": "400",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Fidélité clients",
+          "price": "39",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Application sur mesure"
+        }
+      ]
+    }
+  }
+  </script>
+</head>
+<body class="page" data-page-state="loading">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand-mark" href="#accueil" aria-label="AYMANBOX — Accueil">
+      <svg class="brand-glyph" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M20 4H4V28H28V12" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M10.5 23L16 9.5L21.5 23M12.5 18.5H19.5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter"/>
+      </svg>
+      <span class="brand-wordmark">AYMAN<span class="brand-wordmark-light">BOX</span></span>
+    </a>
+  </header>
+
+  <main id="main">
+    <section id="accueil" class="hero" data-section="accueil" aria-labelledby="hero-title">
+      <div
+        class="hero-media-wrap"
+        data-hero-slides
+        data-hero-interval="2400"
+        data-hero-video="assets/hero.mp4"
+        data-hero-poster="assets/hero.webp"
+        aria-hidden="true"
+      >
+        <img
+          src="assets/site-restaurant.webp"
+          alt=""
+          class="hero-media hero-slide is-active"
+          data-hero-slide="0"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <img
+          src="assets/wallet-pass.webp"
+          alt=""
+          class="hero-media hero-slide"
+          data-hero-slide="1"
+          decoding="async"
+        >
+        <img
+          src="assets/dashboard.webp"
+          alt=""
+          class="hero-media hero-slide"
+          data-hero-slide="2"
+          decoding="async"
+        >
+        <span class="hero-cut-veil" data-hero-veil></span>
+      </div>
+
+      <div class="container hero-content">
+        <h1 id="hero-title" class="display-title hero-title" data-reveal="words">
+          VOUS AUSSI,<br>VOUS MÉRITEZ D'ÊTRE VU.
+        </h1>
+        <p class="section-subtitle hero-subtitle">Sites vitrines, fidélité clients et applications sur mesure.</p>
+        <a class="btn btn--primary hero-cta" href="#offres">Voir les offres</a>
+      </div>
+
+      <div class="hero-progress" data-progress="hero" aria-hidden="true">
+        <span class="progress-bar" data-progress-bar></span>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Secteurs accompagnés">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <ul class="marquee-list">
+            <li class="marquee-item">RESTAURANTS</li>
+            <li class="marquee-sep" aria-hidden="true">·</li>
+            <li class="marquee-item">COMMERCES</li>
+            <li class="marquee-sep" aria-hidden="true">·</li>
+            <li class="marquee-item">SALONS</li>
+            <li class="marquee-sep" aria-hidden="true">·</li>
+            <li class="marquee-item">ARTISANS</li>
+            <li class="marquee-sep" aria-hidden="true">·</li>
+            <li class="marquee-item">STUDIOS</li>
+            <li class="marquee-sep" aria-hidden="true">·</li>
+            <li class="marquee-item">INDÉPENDANTS</li>
+            <li class="marquee-sep" aria-hidden="true">·</li>
+          </ul>
+          <ul class="marquee-list" aria-hidden="true">
+            <li class="marquee-item">RESTAURANTS</li>
+            <li class="marquee-sep">·</li>
+            <li class="marquee-item">COMMERCES</li>
+            <li class="marquee-sep">·</li>
+            <li class="marquee-item">SALONS</li>
+            <li class="marquee-sep">·</li>
+            <li class="marquee-item">ARTISANS</li>
+            <li class="marquee-sep">·</li>
+            <li class="marquee-item">STUDIOS</li>
+            <li class="marquee-sep">·</li>
+            <li class="marquee-item">INDÉPENDANTS</li>
+            <li class="marquee-sep">·</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="travaux" class="section section--vitrine" data-section="travaux" aria-labelledby="title-vitrine">
+      <div class="container section-head">
+        <span class="section-index" aria-hidden="true">01</span>
+        <h2 id="title-vitrine" class="display-title" data-reveal="words">SITE VITRINE.</h2>
+        <p class="section-subtitle">Votre activité visible. Vos demandes en direct.</p>
+      </div>
+
+      <div class="bleed-rail bleed-rail--wide" data-rail="vitrine" data-autoplay-rail="vitrine">
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>RESTAURANT — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-restaurant.mp4"
+              poster="assets/hero.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour restaurant"
+            ></video>
+          </div>
+        </figure>
+
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>SALON — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-salon.mp4"
+              poster="assets/salon.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour salon de coiffure"
+            ></video>
+          </div>
+        </figure>
+
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>BOUTIQUE — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-boutique.mp4"
+              poster="assets/boutique.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour boutique artisanale"
+            ></video>
+          </div>
+        </figure>
+
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>BOULANGERIE — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-boulangerie.mp4"
+              poster="assets/boulangerie.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour boulangerie"
+            ></video>
+          </div>
+        </figure>
+
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>FLEURISTE — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-fleuriste.mp4"
+              poster="assets/fleuriste.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour fleuriste"
+            ></video>
+          </div>
+        </figure>
+
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>GARAGE AUTO — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-garage.mp4"
+              poster="assets/garage.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour garage auto"
+            ></video>
+          </div>
+        </figure>
+
+        <figure class="media-unit media-unit--wide" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>COACH SPORTIF — CONCEPT</figcaption>
+          <div class="media-frame media-frame--wide">
+            <video
+              src="assets/concept-coach.mp4"
+              poster="assets/coach.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo de site vitrine pour coach sportif"
+            ></video>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="fidelite" class="section section--wallet" data-section="travaux" aria-labelledby="title-wallet">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">02</span>
+          <h2 id="title-wallet" class="display-title" data-reveal="words">FIDÉLITÉ CLIENTS.</h2>
+          <p class="section-subtitle">Leur carte dans le téléphone. Votre suivi, en direct.</p>
+        </div>
+
+        <div class="fidelity-grid">
+          <figure class="media-unit media-unit--vertical" data-reveal-media>
+            <figcaption class="media-label" data-reveal-label>CÔTÉ CLIENT</figcaption>
+            <div class="media-frame media-frame--vertical">
+              <video
+                src="assets/fidelite-client.mp4"
+                poster="assets/wallet-pass.webp"
+                class="media-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-auto-video
+                data-parallax-media
+                aria-label="Vidéo de la carte de fidélité côté client"
+              ></video>
+            </div>
+            <p class="fidelity-caption">La carte de fidélité dans le téléphone de vos clients, toujours à portée de main.</p>
+          </figure>
+
+          <figure class="media-unit media-unit--vertical" data-reveal-media>
+            <figcaption class="media-label" data-reveal-label>CÔTÉ COMMERÇANT</figcaption>
+            <div class="media-frame media-frame--vertical">
+              <video
+                src="assets/fidelite-commercant.mp4"
+                poster="assets/dashboard.webp"
+                class="media-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-auto-video
+                data-parallax-media
+                aria-label="Vidéo du suivi fidélité côté commerçant"
+              ></video>
+            </div>
+            <p class="fidelity-caption">Votre suivi en direct : clients, visites, points et récompenses.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="sur-mesure" class="section section--custom" data-section="travaux" aria-labelledby="title-custom">
+      <div class="container section-head">
+        <span class="section-index" aria-hidden="true">03</span>
+        <h2 id="title-custom" class="display-title" data-reveal="words">APPLICATION SUR MESURE.</h2>
+        <p class="section-subtitle">L'outil qui vous fait gagner du temps.</p>
+      </div>
+
+      <div class="bleed-rail bleed-rail--mixed" data-rail="custom" data-autoplay-rail="custom">
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>RÉSERVATIONS &amp; RENDEZ-VOUS — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-reservation.mp4"
+              poster="assets/app-reservation.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'application de réservations et rendez-vous"
+            ></video>
+          </div>
+          <p class="media-desc">Vos clients choisissent un créneau en ligne, votre planning se met à jour.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>COMMANDES ET RETRAIT — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-commande.mp4"
+              poster="assets/app-commande.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'application de commandes et retrait"
+            ></video>
+          </div>
+          <p class="media-desc">Prise de commande simple et retrait en boutique ou au comptoir.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>GESTION INTERNE — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-gestion.mp4"
+              poster="assets/app-gestion.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'outil de gestion interne"
+            ></video>
+          </div>
+          <p class="media-desc">Suivi des stocks, devis et facturation regroupés dans un seul outil.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>ESPACE CLIENT &amp; SUIVI — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-espace-client.mp4"
+              poster="assets/app-espace-client.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'espace client et de suivi"
+            ></video>
+          </div>
+          <p class="media-desc">Accès dédié pour consulter un dossier, un historique ou un avancement.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>SUIVI DES VENTES — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-caisse.mp4"
+              poster="assets/app-caisse.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'application de caisse et d'encaissement"
+            ></video>
+          </div>
+          <p class="media-desc">Vos ventes suivies, jour après jour.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>PLANNING D'ÉQUIPE — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-planning.mp4"
+              poster="assets/app-planning.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'application de planning d'équipe"
+            ></video>
+          </div>
+          <p class="media-desc">Les horaires de chacun sans tableur.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>LIVRAISON &amp; SUIVI — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-livraison.mp4"
+              poster="assets/app-livraison.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'application de livraison et tournées"
+            ></video>
+          </div>
+          <p class="media-desc">Vos livraisons suivies, vos clients prévenus.</p>
+        </figure>
+
+        <figure class="media-unit media-unit--mixed" data-reveal-media>
+          <figcaption class="media-label" data-reveal-label>DEVIS &amp; FACTURATION — CONCEPT</figcaption>
+          <div class="media-frame media-frame--mixed">
+            <video
+              src="assets/app-devis.mp4"
+              poster="assets/app-devis.webp"
+              class="media-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              data-auto-video
+              data-parallax-media
+              aria-label="Concept vidéo d'application de devis et facturation"
+            ></video>
+          </div>
+          <p class="media-desc">Des devis propres, sans tableur.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="offres" class="section section--offers" data-section="offres" aria-labelledby="title-offers">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="title-offers" class="display-title" data-reveal="words">OFFRES.</h2>
+          <p class="section-subtitle">Le détail, offre par offre.</p>
+        </div>
+
+        <div class="offers-grid" data-reveal-stagger>
+          <article class="offer-card">
+            <div class="offer-card-head">
+              <h3 class="offer-card-title">SITE VITRINE</h3>
+              <p class="offer-card-desc">Votre vitrine en ligne</p>
+            </div>
+            <p class="offer-card-price">Dès 400 €</p>
+            <div class="offer-card-actions">
+              <button
+                type="button"
+                class="offer-action offer-action--secondary"
+                data-offer-trigger="vitrine"
+                aria-haspopup="dialog"
+                aria-controls="offer-dialog"
+                aria-expanded="false"
+              >Détails</button>
+              <a
+                class="offer-action offer-action--primary"
+                href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20demander%20un%20devis%20pour%20l%27offre%20Site%20vitrine%20%28d%C3%A8s%20400%20%E2%82%AC%29."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Demander un devis</a>
+            </div>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-card-head">
+              <h3 class="offer-card-title">FIDÉLITÉ CLIENTS</h3>
+              <p class="offer-card-desc">La carte client et votre suivi</p>
+            </div>
+            <p class="offer-card-price">Dès 39 €/mois</p>
+            <div class="offer-card-actions">
+              <button
+                type="button"
+                class="offer-action offer-action--secondary"
+                data-offer-trigger="fidelite"
+                aria-haspopup="dialog"
+                aria-controls="offer-dialog"
+                aria-expanded="false"
+              >Détails</button>
+              <a
+                class="offer-action offer-action--primary"
+                href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20demander%20un%20devis%20pour%20l%27offre%20Fid%C3%A9lit%C3%A9%20clients%20%28d%C3%A8s%2039%20%E2%82%AC%2Fmois%29."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Demander un devis</a>
+            </div>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-card-head">
+              <h3 class="offer-card-title">APPLICATION SUR MESURE</h3>
+              <p class="offer-card-desc">L'outil adapté à votre activité</p>
+            </div>
+            <p class="offer-card-price">Sur devis</p>
+            <div class="offer-card-actions">
+              <button
+                type="button"
+                class="offer-action offer-action--secondary"
+                data-offer-trigger="sur-mesure"
+                aria-haspopup="dialog"
+                aria-controls="offer-dialog"
+                aria-expanded="false"
+              >Détails</button>
+              <a
+                class="offer-action offer-action--primary"
+                href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20demander%20un%20devis%20pour%20une%20Application%20sur%20mesure%20%28sur%20devis%29."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Demander un devis</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="methode" class="section section--method" data-section="offres" aria-labelledby="title-method">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="title-method" class="display-title" data-reveal="words">MÉTHODE.</h2>
+        </div>
+
+        <ol class="method-list">
+          <li class="method-row">
+            <span class="method-index">01</span>
+            <span class="method-label">ÉCHANGE</span>
+            <span class="method-desc">Vous m'expliquez votre activité et votre objectif. Premier échange gratuit, sans engagement.</span>
+          </li>
+          <li class="method-row">
+            <span class="method-index">02</span>
+            <span class="method-label">PROPOSITION CLAIRE</span>
+            <span class="method-desc">Prix et contenu validés avant de payer. Règlement à la commande, en 1 à 4 fois pour le site vitrine et l'application sur mesure. Si l'échéance convenue est dépassée sans livraison conforme, vous êtes remboursé.</span>
+          </li>
+          <li class="method-row">
+            <span class="method-index">03</span>
+            <span class="method-label">CRÉATION &amp; VALIDATION</span>
+            <span class="method-desc">Je construis votre outil et vous validez chaque étape importante avant la suivante.</span>
+          </li>
+          <li class="method-row">
+            <span class="method-index">04</span>
+            <span class="method-label">LANCEMENT &amp; SUIVI</span>
+            <span class="method-desc">Mise en ligne, puis suivi et améliorations avec la maintenance si vous la choisissez.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="a-propos" class="section section--about" data-section="offres" aria-labelledby="title-about">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="title-about" class="display-title" data-reveal="words">DERRIÈRE AYMANBOX.</h2>
+        </div>
+
+        <p class="editorial-copy">Je suis Ayman. Je conçois des sites et des outils simples pour les restaurants, commerces et indépendants qui veulent être vus et garder leurs clients. Pas d'agence, pas d'intermédiaire : vous parlez directement à la personne qui construit votre projet, du premier échange au suivi.</p>
+      </div>
+    </section>
+
+    <section id="avis" class="section section--reviews" data-section="offres" aria-labelledby="title-reviews">
+      <div class="container section-head">
+        <h2 id="title-reviews" class="display-title" data-reveal="words">CE QUE ÇA CHANGE.</h2>
+        <p class="reviews-notice" role="note">Exemples de résultats selon votre métier.</p>
+      </div>
+
+      <div class="bleed-rail bleed-rail--reviews" data-rail="avis" data-autoplay-rail="avis">
+        <figure class="media-unit review-unit">
+          <blockquote class="review-quote">Prestations et contact lisibles sur téléphone, sans chercher.</blockquote>
+          <figcaption class="review-meta">Salon · Site vitrine</figcaption>
+        </figure>
+
+        <figure class="media-unit review-unit">
+          <blockquote class="review-quote">Carte et horaires à jour en un coup d'œil, réservations en direct.</blockquote>
+          <figcaption class="review-meta">Restaurant · Site vitrine</figcaption>
+        </figure>
+
+        <figure class="media-unit review-unit">
+          <blockquote class="review-quote">La carte dans le téléphone remplace les cartes papier au comptoir.</blockquote>
+          <figcaption class="review-meta">Commerce · Fidélité clients</figcaption>
+        </figure>
+
+        <figure class="media-unit review-unit">
+          <blockquote class="review-quote">Un seul interlocuteur, un outil calé sur votre façon de travailler.</blockquote>
+          <figcaption class="review-meta">Artisan · Application sur mesure</figcaption>
+        </figure>
+
+        <figure class="media-unit review-unit">
+          <blockquote class="review-quote">Prix annoncé avant de décider, un site prêt à partager.</blockquote>
+          <figcaption class="review-meta">Indépendant · Site vitrine</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="faq" class="section section--faq" data-section="offres" aria-labelledby="title-faq">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="title-faq" class="display-title" data-reveal="words">QUESTIONS.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">Combien coûte un site vitrine ?</summary>
+            <p class="faq-answer">Dès 400 € pour les pages essentielles : accueil, services ou carte, contact. Le prix exact est validé avec vous avant de décider, sans surprise ensuite.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">En combien de temps mon site sera-t-il en ligne ?</summary>
+            <p class="faq-answer">Sous 15 jours après réception de vos contenus. Le délai précis est confirmé dans la proposition.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Le domaine et l'hébergement sont-ils inclus ?</summary>
+            <p class="faq-answer">Oui, la première année est incluse. Ensuite, le renouvellement se fait à votre nom, au prix public du domaine et de l'hébergement. Le site vous appartient.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Puis-je payer en plusieurs fois ?</summary>
+            <p class="faq-answer">Oui, pour le site vitrine et l'application sur mesure : règlement à la commande en 1 à 4 fois, par virement ou lien de paiement sécurisé. Et si l'échéance convenue est dépassée sans livraison conforme, vous êtes remboursé.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Que couvre la maintenance ?</summary>
+            <p class="faq-answer">Les mises à jour et les petites modifications de contenu, pour 20 €/mois, sans engagement. Vous me demandez, je m'en occupe.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Comment fonctionne la fidélité clients ?</summary>
+            <p class="faq-answer">Vos clients gardent leur carte dans leur téléphone. Au comptoir, vous scannez leur carte pour ajouter leurs points, et vous suivez clients, visites et récompenses depuis votre espace commerçant.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Et sur iPhone et Android ?</summary>
+            <p class="faq-answer">Sur iPhone, la carte s'ajoute dans Apple Wallet. Sur Android, elle s'ouvre par lien et QR code, sans application à installer.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Y a-t-il un engagement ?</summary>
+            <p class="faq-answer">Pour la fidélité, au choix : 39 €/mois avec engagement 12 mois, puis sans engagement résiliable à tout moment ; ou 49 €/mois sans engagement dès le départ. Aucun frais d'installation. La maintenance du site, elle, est sans engagement.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Je n'ai ni photos ni textes, c'est un problème ?</summary>
+            <p class="faq-answer">Non. Je vous aide à formuler vos textes essentiels, c'est inclus. Pour les visuels, l'option photo/vidéo à 490 € couvre le déplacement en Île-de-France, la prise de vue et la retouche ; hors zone, sur devis.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Comment démarrer ?</summary>
+            <p class="faq-answer">Écrivez-moi via le bouton Me contacter : premier échange gratuit et sans engagement pour comprendre votre activité et votre objectif.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--contact" data-section="contact" aria-labelledby="title-contact">
+      <div class="container">
+        <h2 id="title-contact" class="display-title" data-reveal="words">ON EN PARLE ?</h2>
+        <p class="section-subtitle contact-note">Réponse sous 24 h ouvrées. Travail à distance, partout en France. Le bouton ouvre WhatsApp avec un message déjà écrit.</p>
+        <a
+          class="btn btn--primary contact-cta"
+          href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%27un%20projet."
+          target="_blank"
+          rel="noopener noreferrer"
+        >Me contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="footer-brand">
+        <svg class="brand-glyph" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M20 4H4V28H28V12" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M10.5 23L16 9.5L21.5 23M12.5 18.5H19.5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <span class="brand-wordmark">AYMAN<span class="brand-wordmark-light">BOX</span></span>
+      </span>
+      <a class="footer-link" href="legal.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <nav class="dock" aria-label="Navigation principale">
+    <a class="dock-item is-active" href="#accueil" data-dock-link="accueil" aria-current="location">Accueil</a>
+    <a class="dock-item" href="#travaux" data-dock-link="travaux">Exemples</a>
+    <a class="dock-item" href="#offres" data-dock-link="offres">Offres</a>
+    <a
+      class="dock-item dock-item--cta"
+      href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20%C3%A9changer%20au%20sujet%20d%27un%20projet."
+      target="_blank"
+      rel="noopener noreferrer"
+    >Me contacter</a>
+  </nav>
+
+  <dialog id="offer-dialog" class="offer-dialog" aria-modal="true" aria-labelledby="dialog-title-active">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <span class="dialog-eyebrow">OFFRE</span>
+        <button type="button" class="dialog-close" data-dialog-close aria-label="Fermer le détail de l'offre">Fermer</button>
+      </div>
+
+      <div class="dialog-panel" data-offer-panel="vitrine" hidden>
+        <h3 class="dialog-title" data-panel-title>SITE VITRINE</h3>
+        <p class="dialog-price">Dès 400 €</p>
+        <dl class="dialog-specs">
+          <div class="dialog-spec-row">
+            <dt>Inclus</dt>
+            <dd>Pages essentielles (accueil, services ou carte, contact), design sur mesure, affichage mobile, boutons d'appel et de message, mise en ligne.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Domaine &amp; hébergement</dt>
+            <dd>Inclus la première année. Ensuite, renouvellement à votre nom : le site vous appartient.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Délai habituel</dt>
+            <dd>Sous 15 jours après réception de vos contenus.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Ajustements</dt>
+            <dd>Inclus avant mise en ligne.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Options</dt>
+            <dd>Maintenance 20 €/mois, sans engagement (mises à jour et petites modifications). Photo/vidéo 490 € en Île-de-France (déplacement, prise de vue et retouche) ; hors zone sur devis.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Paiement</dt>
+            <dd>À la commande en 1 à 4 fois, par virement ou lien de paiement sécurisé. Remboursement si l'échéance convenue est dépassée sans livraison conforme.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Fiscalité</dt>
+            <dd>TVA non applicable, art. 293 B du CGI.</dd>
+          </div>
+        </dl>
+        <a
+          class="btn btn--primary dialog-cta"
+          href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20demander%20un%20devis%20pour%20l%27offre%20Site%20vitrine%20%28d%C3%A8s%20400%20%E2%82%AC%29."
+          target="_blank"
+          rel="noopener noreferrer"
+        >Demander un devis</a>
+      </div>
+
+      <div class="dialog-panel" data-offer-panel="fidelite" hidden>
+        <h3 class="dialog-title" data-panel-title>FIDÉLITÉ CLIENTS</h3>
+        <p class="dialog-price">Dès 39 €/mois</p>
+        <dl class="dialog-specs">
+          <div class="dialog-spec-row">
+            <dt>Carte client</dt>
+            <dd>Carte dans Apple Wallet sur iPhone ; sur Android, carte accessible par lien et QR code, sans application à installer.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Espace commerçant</dt>
+            <dd>Clients, visites, points, récompenses.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Formules</dt>
+            <dd>39 €/mois avec engagement 12 mois, puis sans engagement ; ou 49 €/mois sans engagement dès le départ.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Installation</dt>
+            <dd>Aucun frais d'installation.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Fiscalité</dt>
+            <dd>TVA non applicable, art. 293 B du CGI.</dd>
+          </div>
+        </dl>
+        <a
+          class="btn btn--primary dialog-cta"
+          href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20demander%20un%20devis%20pour%20l%27offre%20Fid%C3%A9lit%C3%A9%20clients%20%28d%C3%A8s%2039%20%E2%82%AC%2Fmois%29."
+          target="_blank"
+          rel="noopener noreferrer"
+        >Demander un devis</a>
+      </div>
+
+      <div class="dialog-panel" data-offer-panel="sur-mesure" hidden>
+        <h3 class="dialog-title" data-panel-title>APPLICATION SUR MESURE</h3>
+        <p class="dialog-price">Sur devis</p>
+        <dl class="dialog-specs">
+          <div class="dialog-spec-row">
+            <dt>Exemples</dt>
+            <dd>Réservations, commandes et retrait, gestion interne, espace client.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Proposition</dt>
+            <dd>Périmètre et prix précis présentés avant de décider.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Paiement</dt>
+            <dd>À la commande en 1 à 4 fois, par virement ou lien de paiement sécurisé. Remboursement si l'échéance convenue est dépassée sans livraison conforme.</dd>
+          </div>
+          <div class="dialog-spec-row">
+            <dt>Fiscalité</dt>
+            <dd>TVA non applicable, art. 293 B du CGI.</dd>
+          </div>
+        </dl>
+        <a
+          class="btn btn--primary dialog-cta"
+          href="https://wa.me/33767255133?text=Bonjour%20Ayman%2C%20je%20souhaite%20demander%20un%20devis%20pour%20une%20Application%20sur%20mesure%20%28sur%20devis%29."
+          target="_blank"
+          rel="noopener noreferrer"
+        >Demander un devis</a>
+      </div>
+
+      <p class="dialog-channel">WhatsApp direct : +33 7 67 25 51 33</p>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
